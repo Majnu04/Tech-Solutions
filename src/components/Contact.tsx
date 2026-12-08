@@ -139,7 +139,7 @@ const Contact = () => {
                 <a href="https://github.com/PolamreddyChiranjeeviReddy" target="_blank" rel="noopener noreferrer" className="text-primary-400 hover:text-primary-300 transition-colors transform hover:scale-110">
                   <FaGithub className="text-2xl" />
                 </a>
-              </div>
+              </div> /
             </div>
           </div> */}
         </motion.div>
