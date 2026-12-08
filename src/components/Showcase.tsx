@@ -36,14 +36,7 @@ const featuredProjects = [
     image: '/images/Doflow-ss.jpeg',
     link: 'https://doflow-ebon.vercel.app/#/'
   },
-  {
-    title: 'Personal Portfolio Website',
-    description: 'A modern, responsive portfolio website showcasing professional skills, projects, and achievements.',
-    result: 'LIVE',
-    tech: ['React', 'Next.js', 'Vercel', 'CSS3'],
-    image: '/images/protfolio.jpg',
-    link: 'https://gowri-shanker-portfolio.vercel.app/'
-  }
+  
 ]
 
 const Showcase = () => {

@@ -67,7 +67,7 @@ const Contact = () => {
         >
           <div>
             <h3 className="text-2xl md:text-3xl font-bold mb-6">
-              <span className="text-primary-400">Gowri Sankar</span> is ready to help your business grow.
+              <span className="text-primary-400">Elite Digital Solutions</span> is ready to help your business grow.
             </h3>
             <p className="text-gray-300 text-lg md:text-xl leading-relaxed">
               Contact <span className="text-primary-400 font-semibold">Elite Digital Solutions</span> for new projects, collaborations, or just to say hi!
@@ -79,7 +79,7 @@ const Contact = () => {
               <FaEnvelope className="text-primary-400 text-2xl mt-1 flex-shrink-0" />
               <div>
                 <h4 className="font-bold text-lg mb-2">Email</h4>
-                <p className="text-gray-300">gourishanker005@gmail.com</p>
+                {/* <p className="text-gray-300">gourishanker005@gmail.com</p> */}
                 <p className="text-gray-300">elitetechsolutions04@gmail.com</p>
               </div>
             </div>
@@ -102,7 +102,7 @@ const Contact = () => {
           </div>
 
           {/* Leadership Cards */}
-          <div className="grid md:grid-cols-2 gap-6">
+          {/* <div className="grid md:grid-cols-2 gap-6">
             <div className="card text-center border-2 border-primary-500/20 hover:border-primary-500/40 transition-all">
               <img
                 src="https://ui-avatars.com/api/?name=Nelam+Gowri+Sankar&background=4D7CFE&color=fff&size=96&rounded=true"
@@ -141,7 +141,7 @@ const Contact = () => {
                 </a>
               </div>
             </div>
-          </div>
+          </div> */}
         </motion.div>
 
         {/* Contact Form */}
