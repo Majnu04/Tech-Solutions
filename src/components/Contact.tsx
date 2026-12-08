@@ -135,7 +135,7 @@ const Contact = () => {
               <div className="flex justify-center gap-4">
                 <a href="https://www.linkedin.com/in/chiranjeevi-reddy-polamreddy-40774027a" target="_blank" rel="noopener noreferrer" className="text-primary-400 hover:text-primary-300 transition-colors transform hover:scale-110">
                   <FaLinkedin className="text-2xl" />
-                </a>
+                </a>fdd
                 <a href="https://github.com/PolamreddyChiranjeeviReddy" target="_blank" rel="noopener noreferrer" className="text-primary-400 hover:text-primary-300 transition-colors transform hover:scale-110">
                   <FaGithub className="text-2xl" />
                 </a>
