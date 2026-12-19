@@ -84,6 +84,23 @@ export const viptCreativeWorkSchema = {
   "keywords": "pharmaceutical institute website, pharmacy college website, VIPT, web development Visakhapatnam"
 }
 
+export const internshipSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Internship Opportunities | Elite Digital Solutions",
+  "url": "https://elitedigitalsolutions.co.in/internships",
+  "description": "Explore online, unpaid technical internship opportunities at Elite Digital Solutions. Gain practical experience through technical training, assignments and guided project work.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Elite Digital Solutions",
+    "url": "https://elitedigitalsolutions.co.in"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Internship Opportunities at Elite Digital Solutions"
+  }
+}
+
 export const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",

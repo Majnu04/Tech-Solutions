@@ -49,6 +49,7 @@ const Footer = () => {
               {[
                 { label: 'Home', href: '/' },
                 { label: 'About', href: '/#about' },
+                { label: 'Internships', href: '/internships' },
                 { label: 'Showcase', href: '/#showcase' },
                 { label: 'Contact', href: '/#contact' },
                 { label: 'All Projects', href: '/all-projects' },

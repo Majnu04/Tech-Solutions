@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import SEO from './components/SEO'
 import { organizationSchema, professionalServiceSchema, webSiteSchema, creativeWorkSchema, viptCreativeWorkSchema } from './utils/schemas'
 import Header from './components/Header'
@@ -16,10 +16,42 @@ const ServiceSelector = lazy(() => import('./components/ServiceSelector'))
 const ConversationalAssistant = lazy(() => import('./components/ConversationalAssistant'))
 const SmartCTA = lazy(() => import('./components/SmartCTA'))
 const WhyElite = lazy(() => import('./components/WhyElite'))
+const Internship = lazy(() => import('./components/Internship'))
 const AllProjectsPage = lazy(() => import('./pages/AllProjectsPage'))
+const InternshipsPage = lazy(() => import('./pages/InternshipsPage'))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
 const TermsPage = lazy(() => import('./pages/TermsPage'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
+
+function ScrollToHash() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (!hash) return
+    const id = decodeURIComponent(hash.slice(1))
+    let attempts = 0
+    let timer: number | undefined
+
+    const tryScroll = () => {
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+      if (attempts < 40) {
+        attempts += 1
+        timer = window.setTimeout(tryScroll, 50)
+      }
+    }
+
+    tryScroll()
+    return () => {
+      if (timer) window.clearTimeout(timer)
+    }
+  }, [pathname, hash])
+
+  return null
+}
 
 function HomePage() {
   const combinedSchema = {
@@ -45,6 +77,7 @@ function HomePage() {
             <About />
             <ServiceSelector />
             <WhyElite />
+            <Internship />
             <Stats />
             <Showcase />
             <Testimonials />
@@ -83,11 +116,13 @@ function App() {
       />
 
       <Router>
+        <ScrollToHash />
         <Suspense fallback={<div className="min-h-screen bg-black" aria-hidden="true" />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/all-projects" element={<AllProjectsPage />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/internships" element={<InternshipsPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
           </Routes>

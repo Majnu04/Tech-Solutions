@@ -32,6 +32,7 @@ const Header = () => {
 
   const navItems = [
     { name: 'Home', href: '/', type: 'route' as const },
+    { name: 'Internships', href: '/#internships', type: 'anchor' as const },
     { name: 'About', href: '/#about', type: 'anchor' as const },
     { name: 'Services', href: '/services', type: 'route' as const },
     { name: 'Showcase', href: '/#showcase', type: 'anchor' as const },
@@ -51,7 +52,7 @@ const Header = () => {
     if (!mobileMenuOpen) return null
     
     return createPortal(
-      <div className="md:hidden" style={{ position: 'fixed', inset: 0, zIndex: 99999 }}>
+      <div className="lg:hidden" style={{ position: 'fixed', inset: 0, zIndex: 99999 }}>
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -115,9 +116,9 @@ const Header = () => {
           {/* Menu Items */}
           <nav style={{ padding: '16px', backgroundColor: '#0d0d0d', flex: 1 }}>
             {navItems.map((item) => (
-              <a
+              <RouterLink
                 key={item.name}
-                href={item.href}
+                to={item.href}
                 onClick={handleNavClick}
                 style={{
                   display: 'block',
@@ -134,7 +135,7 @@ const Header = () => {
                 }}
               >
                 {item.name}
-              </a>
+              </RouterLink>
             ))}
             <button
               onClick={() => {
@@ -186,9 +187,8 @@ const Header = () => {
           </RouterLink>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navItems.map((item) => (
-              item.type === 'route' ? (
               <RouterLink
                 key={item.name}
                 to={item.href}
@@ -197,30 +197,20 @@ const Header = () => {
                 {item.name}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300" />
               </RouterLink>
-              ) : (
-              <a
-                key={item.name}
-                href={item.href}
-                className="relative text-gray-300 hover:text-primary-400 cursor-pointer transition-colors duration-300 font-medium group"
-              >
-                {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300" />
-              </a>
-              )
             ))}
           </nav>
 
           <div className="flex items-center gap-3">
             <button
               onClick={() => setEstimateOpen(true)}
-              className="hidden md:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7C3AED] to-[#22D3EE] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-primary-500/25 transition hover:opacity-90"
+              className="hidden lg:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7C3AED] to-[#22D3EE] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-primary-500/25 transition hover:opacity-90"
             >
               Get Instant Estimate
             </button>
 
             <button
               onClick={() => setEstimateOpen(true)}
-              className="md:hidden inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7C3AED] to-[#22D3EE] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-primary-500/20 transition hover:opacity-90"
+              className="lg:hidden inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7C3AED] to-[#22D3EE] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-primary-500/20 transition hover:opacity-90"
             >
               Estimate
             </button>
@@ -228,7 +218,7 @@ const Header = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden text-2xl text-white p-2 hover:text-primary-400 transition-colors"
+              className="lg:hidden text-2xl text-white p-2 hover:text-primary-400 transition-colors"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <FaTimes /> : <FaBars />}
